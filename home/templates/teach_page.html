@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard - Multi-Date Locked Attendance</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#111;
+  scrollbar-width:none;
+  text-transform:capitalize;
+}
+
+body{
+  background:#f3f3f3;
+  padding:40px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.navbar{
+  width:100%;
+  max-width:1200px;
+  height:70px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #111;
+  margin-bottom:40px;
+}
+
+.logo{
+  font-size:18px;
+  font-weight:bold;
+  letter-spacing:6px;
+}
+
+.nav-links{
+  display:flex;
+  gap:35px;
+  list-style:none;
+}
+
+.nav-links a{
+  text-decoration:none;
+  font-size:13px;
+  letter-spacing:2px;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:#111;
+  transition:.3s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+h1{
+  font-weight:400;
+  letter-spacing:6px;
+  margin-bottom:40px;
+  align-self: flex-start;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.dashboard-overview {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  gap: 25px;
+  margin-bottom: 60px;
+}
+
+.cards{
+  flex: 3;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:25px;
+}
+
+.card{
+  background: white;
+  border:1px solid #111;
+  padding:30px;
+  text-align:center;
+  transition:.3s;
+}
+
+.card h2{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.card p{
+  letter-spacing:2px;
+  font-size:13px;
+}
+
+.teacher-profile {
+  flex: 1.2;
+  background: white;
+  border: 1px solid #111;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.teacher-pic {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid #111;
+  object-fit: cover;
+}
+
+.teacher-info h3 {
+  font-size: 18px;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.teacher-info p {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 3px;
+  letter-spacing: 1px;
+}
+
+.control-panel {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 25px;
+  border-bottom: 2px dashed #111;
+  padding-bottom: 15px;
+}
+
+.panel-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.heading{
+  letter-spacing:3px;
+  font-weight:400;
+}
+
+.date-display {
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #555;
+}
+
+.date-input {
+  padding: 5px 10px;
+  border: 1px solid #111;
+  background: white;
+  font-size: 13px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.save-btn {
+  background: #111;
+  color: white;
+  padding: 12px 30px;
+  border: 1px solid #111;
+  cursor: pointer;
+  transition: .3s;
+  font-weight: bold;
+  letter-spacing: 1px;
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+}
+
+.save-btn:hover {
+  background: white;
+  color: #111;
+}
+
+table{
+  width:100%;
+  max-width:1200px;
+  border-collapse:collapse;
+  margin-bottom:40px;
+  background: white;
+}
+
+th,td{
+  border:1px solid #111;
+  padding:15px;
+  text-align:center;
+  font-size:14px;
+}
+
+th{
+  letter-spacing:2px;
+  background: #fdfdfd;
+}
+
+.profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #111;
+  vertical-align: middle;
+}
+
+.attendance-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.att-btn {
+  padding: 8px 16px;
+  border: 1px solid #111;
+  cursor: pointer;
+  transition: .2s;
+  font-size: 12px;
+  font-weight: bold;
+  background: white;
+  letter-spacing: 1px;
+  clip-path: polygon(0 0,100% 0,95% 100%,0 100%);
+}
+
+.btn-present:hover, .btn-present.active {
+  background: #2e7d32 !important;
+  color: white !important;
+  border-color: #2e7d32 !important;
+}
+
+.btn-absent:hover, .btn-absent.active {
+  background: #c62828 !important;
+  color: white !important;
+  border-color: #c62828 !important;
+}
+
+.btn-late:hover, .btn-late.active {
+  background: #f57c00 !important;
+  color: white !important;
+  border-color: #f57c00 !important;
+}
+
+@media(max-width:992px){
+  .dashboard-overview {
+    flex-direction: column-reverse;
+  }
+}
+
+@media(max-width:768px){
+  .navbar{
+    flex-direction:column;
+    height:auto;
+    padding:20px;
+    gap:20px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+  }
+
+  .control-panel {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  table{
+    display:block;
+    overflow-x:auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">ATTENDANCE SYSTEM</div>
+  <ul class="nav-links">
+    <li><a href="#">Dashboard</a></li>
+    <li><a href="#">My Classes</a></li>
+    <li><a href="#">Students List</a></li>
+    <li><a href="{%url 'logout' %}">Logout</a></li>
+  </ul>
+</nav>
+
+<h1>TEACHER DASHBOARD</h1>
+
+<div class="dashboard-overview">
+  <div class="cards">
+    <div class="card">
+      <h2>{{ count_stud }}</h2>
+      <p>Total Students</p>
+    </div>
+    <div class="card">
+      <h2>{{ present_count }}</h2>
+      <p>Present (Selected Date)</p>
+    </div>
+    <div class="card">
+      <h2>{{ absent_late_count }}</h2>
+      <p>Absent / Late (Selected Date)</p>
+    </div>
+  </div>
+
+  <div class="teacher-profile">
+    {% if user.profile_pic %}
+      <img src="{{ user.profile_pic.url }}" alt="Teacher Profile" class="teacher-pic">
+    {% else %}
+      <div class="teacher-pic" style="background:#eee; display:inline-block;"></div>
+    {% endif %}
+    <div class="teacher-info">
+      <h3>{{ user.full_name }}</h3>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>Dept:</strong> {{ teacher.department }}</p>
+      <p><strong>Status:</strong> {{ user.status }}</p>
+    </div>
+  </div>
+</div>
+
+<form method="POST" id="attendanceForm">
+  {% csrf_token %}
+
+  <div class="control-panel">
+    <div class="panel-left">
+      <h2 class="heading">Student Attendance - CSE (Sec-A)</h2>
+      <div class="date-display">
+        Attendance Date: 
+        <input type="date" class="date-input" name="date" value="{{ selected_date }}" id="attendanceDate" onchange="handleDateChange()">
+      </div>
+    </div>
+    <button class="save-btn" id="submitBtn" type="submit">Submit Attendance</button>
+  </div>
+
+  <table id="attendanceTable">
+    <tr>
+      <th>Sl. No.</th>
+      <th>Pic</th>
+      <th>Roll No</th>
+      <th>Name</th>
+      <th>Branch</th>
+      <th>Attendance Action</th>
+    </tr>
+
+    {% for i in stud %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>
+        {% if i.user.profile_pic %}
+          <img src="{{ i.user.profile_pic.url }}" alt="Avatar" class="profile-pic">
+        {% else %}
+          <div class="profile-pic" style="background: #eee; display: inline-block;"></div>
+        {% endif %}
+      </td>
+      <td>{{ i.roll_no }}</td>
+      <td>{{ i.user.full_name }}</td>
+      <td>CSE</td>
+      <td>
+        <div class="attendance-actions">
+          <input type="hidden" name="status_{{ i.user.id }}" id="input_{{ i.user.id }}" value="">
+          
+          <button type="button" class="att-btn btn-present" onclick="markStatus('{{ i.user.id }}', 'Present', this)">Present</button>
+          <button type="button" class="att-btn btn-absent" onclick="markStatus('{{ i.user.id }}', 'Absent', this)">Absent</button>
+          <button type="button" class="att-btn btn-late" onclick="markStatus('{{ i.user.id }}', 'Late', this)">Late</button>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+
+
+  </table>
+</form>
+
+<script>
+
+window.onload = function() {
+    for (const studentId in backendRecords) {
+        const savedStatus = backendRecords[studentId];
+        const inputEl = document.getElementById(`input_${studentId}`);
+        if(inputEl) {
+            inputEl.value = savedStatus;
+            const container = inputEl.parentElement;
+            
+            let targetClass = '.btn-present';
+            if(savedStatus === 'Absent') targetClass = '.btn-absent';
+            if(savedStatus === 'Late') targetClass = '.btn-late';
+            
+            const targetedBtn = container.querySelector(targetClass);
+            if(targetedBtn) targetedBtn.classList.add('active');
+        }
+    }
+};
+
+function markStatus(studentId, statusValue, clickedButton) {
+  document.getElementById(`input_${studentId}`).value = statusValue;
+  
+  const actionBlock = clickedButton.parentElement;
+  actionBlock.querySelectorAll('.att-btn').forEach(btn => btn.classList.remove('active'));
+  clickedButton.classList.add('active');
+}
+
+function handleDateChange() {
+  const chosenDate = document.getElementById('attendanceDate').value;
+  window.location.href = window.location.pathname + "?date=" + chosenDate;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Status - Verification Pending</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#111;
+  scrollbar-width:none;
+  text-transform:capitalize;
+}
+
+body{
+  background:#f3f3f3;
+  padding:40px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.status-container {
+  width: 100%;
+  max-width: 550px;
+  background: white;
+  border: 1px solid #111;
+  padding: 50px 40px;
+  text-align: center;
+  transition: .3s;
+}
+
+.gear-loader {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #111;
+  margin: 0 auto 30px auto;
+  animation: spinSquare 3s infinite linear;
+}
+
+@keyframes spinSquare {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+h2 {
+  font-weight: 400;
+  letter-spacing: 4px;
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.main-msg {
+  font-size: 14px;
+  color: #444;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  margin-bottom: 40px;
+  text-transform: none;
+}
+
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin-bottom: 45px;
+  padding: 0 10px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #ccc;
+  z-index: 1;
+}
+
+.step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.node {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  transition: .3s;
+}
+
+.step p {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #888;
+}
+
+/* Updated Completed State Node with Green Accent Text and Border Colors */
+.step.completed .node {
+  background: #e8f5e9;
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+.step.completed p {
+  color: #2e7d32;
+}
+
+.step.current .node {
+  border-color: #f57c00;
+  background: #fff3e0;
+  color: #f57c00;
+  box-shadow: 0 0 0 4px #ffe0b2;
+}
+
+.step.current p {
+  color: #f57c00;
+}
+
+.action-block {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.check-btn {
+  width: 100%;
+  height: 50px;
+  background: #111;
+  color: white;
+  border: 1px solid #111;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
+}
+
+.check-btn:hover {
+  background: white;
+  color: #111;
+}
+
+.logout-link {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #666;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.logout-link:hover {
+  color: #c62828;
+}
+
+@media(max-width:480px){
+  .status-container {
+    padding: 40px 20px;
+  }
+  .step p {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="status-container">
+  
+  <div class="gear-loader"></div>
+
+  <h2>REGISTRATION PENDING</h2>
+  
+  <p class="main-msg">
+    Your account registration is still pending review. You will be granted full access to your data and custom workspace dashboard immediately after an administrator verifies and approves your account profiles credentials.
+  </p>
+
+  <div class="timeline">
+    <div class="step completed">
+      <div class="node">✓</div>
+      <p>Submitted</p>
+    </div>
+    <div class="step current">
+      <div class="node">2</div>
+      <p>Admin Review</p>
+    </div>
+    <div class="step">
+      <div class="node">3</div>
+      <p>Access Open</p>
+    </div>
+  </div>
+
+  <div class="action-block">
+    <button class="check-btn" onclick="checkStatusRefresh()">CHECK STATUS REFRESH</button>
+    <a href="{% url 'logout'%}">
+    <span class="logout-link" onclick="handleLogoutRedirect()">Logout / Switch Account</span>
+    </a>
+  </div>
+
+</div>
+
+<script>
+function checkStatusRefresh() {
+  alert("Checking with authentication server...\nStatus: Still Pending Admin Verification. Please try again later or contact support if this takes too long.");
+}
+
+function handleLogoutRedirect() {
+  alert("Logging out and safely tearing down session tokens... Redirecting to Authentication Portal Login Screen.");
+}
+</script>
+
+</body>
+</html> 

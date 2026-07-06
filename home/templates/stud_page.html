@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard - Attendance Overview</title>
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#111;
+  scrollbar-width:none;
+  text-transform:capitalize;
+}
+
+body{
+  background:#f3f3f3;
+  padding:40px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.navbar{
+  width:100%;
+  max-width:1200px;
+  height:70px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #111;
+  margin-bottom:40px;
+}
+
+.logo{
+  font-size:18px;
+  font-weight:bold;
+  letter-spacing:6px;
+}
+
+.nav-links{
+  display:flex;
+  gap:35px;
+  list-style:none;
+}
+
+.nav-links a{
+  text-decoration:none;
+  font-size:13px;
+  letter-spacing:2px;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:1px;
+  background:#111;
+  transition:.3s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+h1{
+  font-weight:400;
+  letter-spacing:6px;
+  margin-bottom:40px;
+  align-self: flex-start;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.dashboard-overview {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  gap: 25px;
+  margin-bottom: 60px;
+}
+
+.cards{
+  flex: 3;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:25px;
+}
+
+.card{
+  background: white;
+  border:1px solid #111;
+  padding:30px;
+  text-align:center;
+  transition:.3s;
+}
+
+.card h2{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.card p{
+  letter-spacing:2px;
+  font-size:13px;
+}
+
+/* Attendance Percentage Card Rule */
+.percentage-good {
+  color: #2e7d32;
+}
+.percentage-warning {
+  color: #c62828;
+}
+
+/* Student Profile Card Styling */
+.student-profile {
+  flex: 1.2;
+  background: white;
+  border: 1px solid #111;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.student-pic {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid #111;
+  object-fit: cover;
+}
+
+.student-info h3 {
+  font-size: 18px;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.student-info p {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 3px;
+  letter-spacing: 1px;
+}
+
+.control-panel {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 25px;
+  border-bottom: 2px dashed #111;
+  padding-bottom: 15px;
+}
+
+.heading{
+  letter-spacing:3px;
+  font-weight:400;
+}
+
+table{
+  width:100%;
+  max-width:1200px;
+  border-collapse:collapse;
+  margin-bottom:60px;
+  background: white;
+}
+
+th,td{
+  border:1px solid #111;
+  padding:15px;
+  text-align:center;
+  font-size:14px;
+}
+
+th{
+  letter-spacing:2px;
+  background: #fdfdfd;
+}
+
+/* Clean Status Tag Badges for Students View */
+.status-badge {
+  display: inline-block;
+  font-weight: bold;
+  padding: 6px 16px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border: 1px solid #111;
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+}
+
+.status-present {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-color: #2e7d32;
+}
+
+.status-absent {
+  background: #ffebee;
+  color: #c62828;
+  border-color: #c62828;
+}
+
+.status-late {
+  background: #fff3e0;
+  color: #f57c00;
+  border-color: #f57c00;
+}
+
+@media(max-width:992px){
+  .dashboard-overview {
+    flex-direction: column-reverse;
+  }
+}
+
+@media(max-width:768px){
+  .navbar{
+    flex-direction:column;
+    height:auto;
+    padding:20px;
+    gap:20px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+  }
+
+  table{
+    display:block;
+    overflow-x:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">TO DO LIST</div>
+  <ul class="nav-links">
+    <li><a href="#">Dashboard</a></li>
+    <li><a href="#">My Grades</a></li>
+    <li><a href="#">Attendance</a></li>
+    <li><a href="{% url 'logout'%}">Logout</a></li>
+  </ul>
+</nav>
+
+<h1>STUDENT DASHBOARD</h1>
+
+<div class="dashboard-overview">
+  <div class="cards">
+    <div class="card">
+      <h2>{{total_days}}</h2>
+      <p>Total Working Days</p>
+    </div>
+    <div class="card">
+      <h2>{{presents}}</h2>
+      <p>Total Days Present</p>
+    </div>
+    <div class="card">
+      <h2 class="percentage-good">{{attendance_percentage}}%</h2>
+      <p>Attendance Rate</p>
+    </div>
+  </div>
+
+  <div class="student-profile">
+    <img src="{{user.profile_pic.url}}" alt="Student Profile" class="student-pic">
+    <div class="student-info">
+      <h3>{{user.full_name}}</h3>
+      <p><strong>Roll No:</strong> {{user.dept_roll}}</p>
+      <p><strong>Email:</strong> {{user.email}}</p>
+      <p><strong>Status:</strong> {{user.status}}</p>
+    </div>
+  </div>
+</div>
+
+<div class="control-panel">
+  <h2 class="heading">Your Attendance Log Records</h2>
+</div>
+
+<table>
+  <tr>
+    <th>Sl. No.</th>
+    <th>Date</th>
+    <th>Day</th>
+    <th>Subject / Lab</th>
+    <th>Handled By</th>
+    <th>Status</th>
+  </tr>
+
+{% for record in data %}
+
+  <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{ record.attendance_date }}</td>
+    <td>Monday</td>
+    <td>Web Development Lab</td>
+    <td>{{ record.teacher.user.full_name }}</td>
+    <td><span class="status-badge status-present">{{ record.status }}</span></td>
+  </tr>
+  {% empty %}
+    <tr>
+      <td colspan="3">No attendance records found yet.</td>
+    </tr>
+    {% endfor %}
+  
+
+
+<!-- 
+  <tr>
+    <td>2</td>
+    <td>12-06-2026</td>
+    <td>Friday</td>
+    <td>Data Structures</td>
+    <td>Prof. K. Sharma</td>
+    <td><span class="status-badge status-present">Present</span></td>
+  </tr>
+
+  <tr>
+    <td>3</td>
+    <td>11-06-2026</td>
+    <td>Thursday</td>
+    <td>Operating Systems</td>
+    <td>Dr. Ananya Rao</td>
+    <td><span class="status-badge status-late">Late</span></td>
+  </tr>
+
+  <tr>
+    <td>4</td>
+    <td>10-06-2026</td>
+    <td>Wednesday</td>
+    <td>Database Systems</td>
+    <td>Prof. K. Sharma</td>
+    <td><span class="status-badge status-absent">Absent</span></td>
+  </tr>
+  
+  <tr>
+    <td>5</td>
+    <td>09-06-2026</td>
+    <td>Tuesday</td>
+    <td>Computer Networks</td>
+    <td>Dr. Ananya Rao</td>
+    <td><span class="status-badge status-present">Present</span></td>
+  </tr> -->
+</table>
+
+</body>
+</html> 
